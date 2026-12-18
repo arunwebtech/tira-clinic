@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf7f2;
+  --ivory-deep: #f3ebe3;
+  --blush: #f3e0e2;
+  --blush-deep: #e8b4b8;
+  --gold: #c9a227;
+  --gold-soft: #d8b84a;
+  --gold-deep: #9a7b1a;
+  --espresso: #2c211c;
+  --background: var(--ivory);
+  --foreground: var(--espresso);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-espresso: var(--espresso);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-cormorant);
+  --shadow-soft: 0 18px 50px rgba(44, 33, 28, 0.08);
+  --shadow-gold: 0 12px 30px rgba(201, 162, 39, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(243, 224, 226, 0.7), transparent 32%),
+    radial-gradient(circle at top right, rgba(201, 162, 39, 0.12), transparent 28%),
+    var(--ivory);
+  color: var(--espresso);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+::selection {
+  background: rgba(232, 180, 184, 0.45);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
